@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K_n$ be the complete graph on $n$ players. A handshake sequence executes each unordered pair of distinct players exactly once.",
+      "id": "graph-and-coverage",
+      "lean_fragment": "move : Fin (Fintype.card G.edgeSet) → CompleteGlove.Move P A\n  covers : ∀ e : G.edgeSet, ∃! i, (move i).edge = e.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gloves are reversible and either hand can wear them.",
+      "id": "sides-and-reversibility",
+      "lean_fragment": "abbrev CompleteGlove.Side (A : Type*) := A × Bool\n\ndef CompleteGlove.flip {A : Type*} (a : CompleteGlove.Side A) : CompleteGlove.Side A :=\n  (a.1, !a.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A physical glove has two opposite sides. Each side starts with an empty set of contamination labels, and a label identifies a player.",
+      "id": "initial-labels",
+      "lean_fragment": "labels : Fin (Fintype.card G.edgeSet + 1) → CompleteGlove.Side A → Set P\n  initial : labels 0 = fun _ => ∅",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a move with one oriented glove side chosen, one player touches that side and the other touches its opposite side.",
+      "id": "one-glove-move",
+      "lean_fragment": "| .one x y a, before, after =>\n    after a = before a ∪ {x} ∧\n    after (CompleteGlove.flip a) = before (CompleteGlove.flip a) ∪ {y} ∧\n    (∀ s, s ≠ a → s ≠ CompleteGlove.flip a → after s = before s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a move with two distinct oriented sides chosen, each player touches their chosen inside side, and the two opposite sides each acquire the union of their pre-move label sets. Every side directly touched by a player gains that player's label. All updates use the pre-move labels, and every other side retains its labels.",
+      "id": "two-side-move-and-simultaneous-updates",
+      "lean_fragment": "| .two x y a b _, before, after =>\n    after a = before a ∪ {x} ∧\n    after b = before b ∪ {y} ∧\n    after (CompleteGlove.flip a) = before (CompleteGlove.flip a) ∪ before (CompleteGlove.flip b) ∧\n    after (CompleteGlove.flip b) = before (CompleteGlove.flip a) ∪ before (CompleteGlove.flip b) ∧\n    (∀ s, s ≠ a → s ≠ b → s ≠ CompleteGlove.flip a → s ≠ CompleteGlove.flip b →\n      after s = before s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A move is clean if, before the move, every side a player directly touches carries only labels belonging to that player. A sequence is clean if every move is clean.",
+      "id": "clean-trace",
+      "lean_fragment": "step : ∀ i, (S.move i).Transition (labels i.castSucc) (labels i.succ)\n  clean : ∀ i s p, (S.move i).touches s p → ∀ {q}, q ∈ labels i.castSucc s → q = p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathrm{gl}(K_n)$ be the minimum number of distinct physical gloves used in a clean sequence.",
+      "id": "distinct-glove-cost",
+      "lean_fragment": "def CompleteGlove.costs (n : ℕ) : Set ℕ :=\n  {k | ∃ (A : Type) (S : CompleteGlove.Schedule (⊤ : SimpleGraph (Fin n)) A),\n    Nonempty S.CleanTrace ∧ S.cost = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$,\n$$\n\\mathrm{gl}(K_n)=n-1.\n$$",
+      "id": "exact-minimum-for-positive-order",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → IsLeast (CompleteGlove.costs n) (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-63f4a6908766b4697c7c323be7031039fea45ca4",
+  "reading": {
+    "en": {
+      "contribution": "The target states the exact least cost for each positive order $n$. A proof gives an admissible schedule of cost $n-1$ and a matching lower bound for all admissible schedules.",
+      "credit": "John Byrne, Colby Sherwood and Brian Wilmarth pose Conjecture 2 and give the $n-1$ construction in §3.3.2 of arXiv:2610.17602v2. The pinned TrureTuring declaration complete_glove_number supplies the exact minimum.",
+      "motivation": "The problem asks how many physical gloves suffice when every pair of players must shake hands and the same glove can be reused subject to the contamination rules.",
+      "statement": "Let $K_n$ be the complete graph on $n$ players. A handshake sequence executes each unordered pair of distinct players exactly once. A physical glove has two opposite sides. Each side starts with an empty set of contamination labels, and a label identifies a player.\n\nIn a move with one oriented glove side chosen, one player touches that side and the other touches its opposite side. In a move with two distinct oriented sides chosen, each player touches their chosen inside side, and the two opposite sides each acquire the union of their pre-move label sets. Every side directly touched by a player gains that player's label. All updates use the pre-move labels, and every other side retains its labels. A move is clean if, before the move, every side a player directly touches carries only labels belonging to that player. A sequence is clean if every move is clean.\n\nLet $\\mathrm{gl}(K_n)$ be the minimum number of distinct physical gloves used in a clean sequence. Prove that for every positive integer $n$,\n$$\n\\mathrm{gl}(K_n)=n-1.\n$$",
+      "title": "The complete-graph glove number (Byrne, Sherwood and Wilmarth, Conjecture 2)"
+    },
+    "zh": {
+      "contribution": "目标要求对每个正整数 $n$ 给出费用为 $n-1$ 的可行清洁序列，并证明任一可行清洁序列至少使用 $n-1$ 只实体手套。",
+      "credit": "John Byrne、Colby Sherwood 与 Brian Wilmarth 在 arXiv:2610.17602v2 中提出猜想 2，并在第 3.3.2 节给出 $n-1$ 只手套的构造。TrureTuring 固定声明 complete_glove_number 给出精确最小值。",
+      "motivation": "所有参与者必须两两握手。手套能否重复使用取决于每一面的既有污染标签，题目要求由此确定所需实体手套的最少只数。",
+      "statement": "设 $K_n$ 为 $n$ 名参与者构成的完全图。每一对不同参与者在握手序列中恰好握手一次。每只实体手套有两个相对的面。各面的初始污染标签集合均为空，每个标签对应一名参与者。\n\n若一次握手选用一个有朝向的手套面，则一人直接接触该面，另一人直接接触其相对面。若选用两个不同的有朝向的手套面，则两人分别直接接触各自选定的内侧，两个相对的外侧都更新为握手前这两个外侧标签集合的并集。每个被参与者直接接触的面都加入该参与者的标签。所有更新均以握手前的标签为依据，其余各面保留原标签。如果握手前每人直接接触的面上只可能有自己的标签，则这次握手是清洁的。如果每次握手都是清洁的，则整个序列是清洁的。\n\n设 $\\mathrm{gl}(K_n)$ 为清洁握手序列所用的不同实体手套数的最小值。证明对每个正整数 $n$，\n$$\n\\mathrm{gl}(K_n)=n-1.\n$$",
+      "title": "完全图的手套数（Byrne、Sherwood 与 Wilmarth，猜想 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061828-82E6-CompleteGraphGloveNumber",
+  "review_scope": {
+    "boundary_cases": "The one-player order has an empty schedule of cost zero. Distinct oriented sides on one physical glove cannot satisfy the clean two-side equations for distinct players.",
+    "correspondence": {
+      "conclusion": "IsLeast expresses attainability at n minus one and the lower bound n minus one for every clean schedule.",
+      "correspondence": "Fin n represents the players. The number of moves equals the number of edges. A clean trace relates successive states by the simultaneously updated contact rules, and a finset counts only used physical identifiers.",
+      "definitions": "Finite edge coverage, reversible oriented sides, the two move forms, before-state label unions, cleanliness and used physical-glove cost are all represented in the frozen Lean definitions.",
+      "hypotheses": "The graph is the finite simple complete graph on n players for positive n. Every side starts with empty labels, and every prescribed unordered pair is used exactly once.",
+      "reviewer": "site-review-830j1px6ax3VuOE47xxwAQyj8gi-n2i2hS9uWWUdxZQ",
+      "scope": "The source asks for every positive complete-graph order, including the one-player empty schedule. The frozen target gives the full exact equality of Conjecture 2.",
+      "source_statement": "The source is arXiv:2610.17602v2, Definition 1 on pp. 2–3 and Conjecture 2 on p. 14. The paragraph after Theorem 3 states the same equality for all orders."
+    },
+    "dependencies": "The target uses only the displayed Mathlib imports and local definitions. The source match depends on Definition 1, Remark 1, and Conjecture 2. The fixed later Lean theorem is cited for the independent solution.",
+    "domains": "The order is a positive natural number, the graph is finite and simple on Fin n, the glove identifier type is arbitrary, and each label set contains players.",
+    "nonvacuity": "A fresh physical glove per prescribed edge yields a clean schedule. The construction in §3.3.2 yields a clean schedule with the conjectured cost, and IsLeast requires attainability.",
+    "preparer": "site-publication-63f4a6908766b4697c7c323be7031039fea45ca4",
+    "reviewer": "site-review-830j1px6ax3VuOE47xxwAQyj8gi-n2i2hS9uWWUdxZQ",
+    "source_sha256": "d6d4542ac021964c5948952a0b5ad8f77fd0c71192acd343ba0b399e6395c342",
+    "target_digest": "53feb594b64f91d120b21368b2ec8ad18a8e3aa0de3935ce2c19f987ff125e0a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Byrne",
+      "Colby Sherwood",
+      "Brian Wilmarth"
+    ],
+    "locator": "§4, Concluding remarks, Conjecture 2, p. 14. The glove number is defined in Definition 1, pp. 2–3.",
+    "path": "README.md",
+    "prior_credit": "Byrne, Sherwood and Wilmarth prove the construction with n − 1 gloves in §3.3.2 of arXiv:2610.17602v2. The fixed TrureTuring declaration complete_glove_number proves the matching lower bound and attainability for every positive n.",
+    "revision": "63f4a6908766b4697c7c323be7031039fea45ca4",
+    "sha256": "d6d4542ac021964c5948952a0b5ad8f77fd0c71192acd343ba0b399e6395c342"
+  },
+  "source_digest": "d6d4542ac021964c5948952a0b5ad8f77fd0c71192acd343ba0b399e6395c342",
+  "sources": {
+    "README.md": {
+      "sha256": "d6d4542ac021964c5948952a0b5ad8f77fd0c71192acd343ba0b399e6395c342"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Data.Finset.Union\n\nopen SimpleGraph\n\nabbrev CompleteGlove.Side (A : Type*) := A × Bool\n\ndef CompleteGlove.flip {A : Type*} (a : CompleteGlove.Side A) : CompleteGlove.Side A :=\n  (a.1, !a.2)\n\n/-- The named sides of worn gloves are the inside sides. -/\ninductive CompleteGlove.Move (P A : Type*)\n  | one (x y : P) (a : CompleteGlove.Side A)\n  | two (x y : P) (a b : CompleteGlove.Side A) (distinct : a ≠ b)\n\ndef CompleteGlove.Move.edge {P A : Type*} : CompleteGlove.Move P A → Sym2 P\n  | .one x y _ | .two x y _ _ _ => s(x, y)\n\ndef CompleteGlove.Move.touches {P A : Type*} :\n    CompleteGlove.Move P A → CompleteGlove.Side A → P → Prop\n  | .one x y a, s, p => (s = a ∧ p = x) ∨ (s = CompleteGlove.flip a ∧ p = y)\n  | .two x y a b _, s, p => (s = a ∧ p = x) ∨ (s = b ∧ p = y)\n\nnoncomputable def CompleteGlove.Move.gloves {P A : Type*}\n    (move : CompleteGlove.Move P A) : Finset A := by\n  classical\n  exact match move with\n  | .one _ _ a => {a.1}\n  | .two _ _ a b _ => {a.1, b.1}\n\n/-- The equations describe simultaneous updates using labels from before the move. -/\ndef CompleteGlove.Move.Transition {P A : Type*} :\n    CompleteGlove.Move P A → (CompleteGlove.Side A → Set P) →\n      (CompleteGlove.Side A → Set P) → Prop\n  | .one x y a, before, after =>\n    after a = before a ∪ {x} ∧\n    after (CompleteGlove.flip a) = before (CompleteGlove.flip a) ∪ {y} ∧\n    (∀ s, s ≠ a → s ≠ CompleteGlove.flip a → after s = before s)\n  | .two x y a b _, before, after =>\n    after a = before a ∪ {x} ∧\n    after b = before b ∪ {y} ∧\n    after (CompleteGlove.flip a) = before (CompleteGlove.flip a) ∪ before (CompleteGlove.flip b) ∧\n    after (CompleteGlove.flip b) = before (CompleteGlove.flip a) ∪ before (CompleteGlove.flip b) ∧\n    (∀ s, s ≠ a → s ≠ b → s ≠ CompleteGlove.flip a → s ≠ CompleteGlove.flip b →\n      after s = before s)\n\n/-- Each prescribed unordered edge occurs at exactly one time. -/\nstructure CompleteGlove.Schedule {P : Type*} (G : SimpleGraph P)\n    [Fintype G.edgeSet] (A : Type*) where\n  move : Fin (Fintype.card G.edgeSet) → CompleteGlove.Move P A\n  covers : ∀ e : G.edgeSet, ∃! i, (move i).edge = e.val\n\nstructure CompleteGlove.Schedule.CleanTrace {P A : Type*} {G : SimpleGraph P}\n    [Fintype G.edgeSet] (S : CompleteGlove.Schedule G A) where\n  labels : Fin (Fintype.card G.edgeSet + 1) → CompleteGlove.Side A → Set P\n  initial : labels 0 = fun _ => ∅\n  step : ∀ i, (S.move i).Transition (labels i.castSucc) (labels i.succ)\n  clean : ∀ i s p, (S.move i).touches s p → ∀ {q}, q ∈ labels i.castSucc s → q = p\n\nnoncomputable def CompleteGlove.Schedule.used {P A : Type*} {G : SimpleGraph P}\n    [Fintype G.edgeSet] (S : CompleteGlove.Schedule G A) : Finset A := by\n  classical\n  exact Finset.univ.biUnion (fun i => (S.move i).gloves)\n\nnoncomputable def CompleteGlove.Schedule.cost {P A : Type*} {G : SimpleGraph P}\n    [Fintype G.edgeSet] (S : CompleteGlove.Schedule G A) : ℕ :=\n  S.used.card\n\ndef CompleteGlove.costs (n : ℕ) : Set ℕ :=\n  {k | ∃ (A : Type) (S : CompleteGlove.Schedule (⊤ : SimpleGraph (Fin n)) A),\n    Nonempty S.CleanTrace ∧ S.cost = k}\n\n/-- Byrne, Sherwood and Wilmarth, Conjecture 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → IsLeast (CompleteGlove.costs n) (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "53feb594b64f91d120b21368b2ec8ad18a8e3aa0de3935ce2c19f987ff125e0a"
+  },
+  "target_id": "proposition"
+}
