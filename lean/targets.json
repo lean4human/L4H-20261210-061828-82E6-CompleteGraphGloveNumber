@@ -24,6 +24,30 @@
           "value": "该等式给出所有参与者两两握手时所需手套数的精确值。下界适用于任意握手顺序及符合规则的手套面选择。"
         }
       },
+      "review": {
+        "boundary_cases": "The one-player order has an empty schedule of cost zero. Distinct oriented sides on one physical glove cannot satisfy the clean two-side equations for distinct players.",
+        "correspondence": {
+          "conclusion": "IsLeast expresses attainability at n minus one and the lower bound n minus one for every clean schedule.",
+          "correspondence": "Fin n represents the players. The number of moves equals the number of edges. A clean trace relates successive states by the simultaneously updated contact rules, and a finset counts only used physical identifiers.",
+          "definitions": "Finite edge coverage, reversible oriented sides, the two move forms, before-state label unions, cleanliness and used physical-glove cost are all represented in the frozen Lean definitions.",
+          "hypotheses": "The graph is the finite simple complete graph on n players for positive n. Every side starts with empty labels, and every prescribed unordered pair is used exactly once.",
+          "reviewer": "site-review-830j1px6ax3VuOE47xxwAQyj8gi-n2i2hS9uWWUdxZQ",
+          "scope": "The source asks for every positive complete-graph order, including the one-player empty schedule. The frozen target gives the full exact equality of Conjecture 2.",
+          "source_statement": "The source is arXiv:2610.17602v2, Definition 1 on pp. 2–3 and Conjecture 2 on p. 14. The paragraph after Theorem 3 states the same equality for all orders."
+        },
+        "dependencies": "The target uses only the displayed Mathlib imports and local definitions. The source match depends on Definition 1, Remark 1, and Conjecture 2. The fixed later Lean theorem is cited for the independent solution.",
+        "domains": "The order is a positive natural number, the graph is finite and simple on Fin n, the glove identifier type is arbitrary, and each label set contains players.",
+        "evidence": {
+          "audit_sha256": "72aa026c064b76bd7e100f9135f88e7743a8803fbd84f1c99abdc01c10322cf5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31f34cd66b7fc2a3bc52be2cadac617191a54176f4dfcdeff252e899715be39a"
+        },
+        "nonvacuity": "A fresh physical glove per prescribed edge yields a clean schedule. The construction in §3.3.2 yields a clean schedule with the conjectured cost, and IsLeast requires attainability.",
+        "preparer": "site-publication-63f4a6908766b4697c7c323be7031039fea45ca4",
+        "reviewer": "site-review-830j1px6ax3VuOE47xxwAQyj8gi-n2i2hS9uWWUdxZQ",
+        "source_sha256": "d6d4542ac021964c5948952a0b5ad8f77fd0c71192acd343ba0b399e6395c342",
+        "target_digest": "53feb594b64f91d120b21368b2ec8ad18a8e3aa0de3935ce2c19f987ff125e0a"
+      },
       "source": {
         "authors": [
           "John Byrne",
@@ -36,7 +60,7 @@
         "revision": "63f4a6908766b4697c7c323be7031039fea45ca4",
         "sha256": "d6d4542ac021964c5948952a0b5ad8f77fd0c71192acd343ba0b399e6395c342"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "53feb594b64f91d120b21368b2ec8ad18a8e3aa0de3935ce2c19f987ff125e0a"
     }
   }

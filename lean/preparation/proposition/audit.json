@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order one the edges and the move index are empty, so the empty schedule covers the complete graph.",
+      "clause": "graph-and-coverage",
+      "conclusion": "Different edges require different time slots. Equal finite cardinalities imply that every slot is used by a prescribed edge.",
+      "definitions": "The top simple graph on Fin n has exactly the unordered pairs of distinct players as edges. Move.edge records the pair as Sym2.",
+      "dependencies": "The schedule uses the finite edge set and unordered pair types from Mathlib.",
+      "hypotheses": "The schedule uses a finite time index with as many elements as the prescribed edge set.",
+      "nonvacuity": "At order two the unique prescribed edge can be covered by a single move using a fresh glove.",
+      "quantifiers": "Every unordered edge has exactly one time slot, and the outer target ranges over each positive natural order.",
+      "scope_and_credit": "Definition 1 gives the prescribed coverage and the schedule length. Remark 1 identifies mirror moves. Conjecture 2 specializes the graph to K_n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two sides of a glove are distinct and applying the flip twice recovers the originally selected side.",
+      "clause": "sides-and-reversibility",
+      "conclusion": "The opposite sides in the source statement correspond to the two values of the orientation bit for each glove.",
+      "definitions": "The side type is a physical glove identifier paired with a Boolean, and flip negates only that Boolean.",
+      "dependencies": "The transition and the touches relation use the same flip, and the used-glove count projects away the bit.",
+      "hypotheses": "The paper permits turning gloves inside out and places no handedness restriction. The move types impose neither a fixed orientation nor a hand assignment.",
+      "nonvacuity": "Either orientation is available for a fresh glove, and both choices have the same physical cost.",
+      "quantifiers": "Each move can choose either orientation of any physical glove from the given stock.",
+      "scope_and_credit": "The first page describes inversion and ambidexterity, and Definition 1 makes that convention precise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty schedule still has one state, whose label set is empty on every side.",
+      "clause": "initial-labels",
+      "conclusion": "The state trace has one more time than the move list, and labels 0 gives the empty map required by the source.",
+      "definitions": "The label type is Set P. The underlying side type records the glove together with its orientation.",
+      "dependencies": "Every transition and direct-contact test in the trace uses the initialized state map and its later values.",
+      "hypotheses": "The initial state assigns the empty set to every oriented side, including sides never used.",
+      "nonvacuity": "The empty label map exists for any glove stock and makes the direct contacts of a first permitted move clean.",
+      "quantifiers": "Each side has a set of player labels at every state, including time zero and the state following the last move.",
+      "scope_and_credit": "The label sets and the initial empty state are specified by the paper authors in Definition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two sides of a single glove are distinct, so the two inside and outside assignments of this move never overlap.",
+      "clause": "one-glove-move",
+      "conclusion": "Each opposite side gains its respective player label by union, and every remaining side keeps its labels.",
+      "definitions": "Move.touches assigns the chosen side to the first player and the opposite side to the second player.",
+      "dependencies": "The one-move constructor, flip and Transition use the same physical glove identifier for both contacts.",
+      "hypotheses": "The pair comprises distinct players by edge coverage, and the direct contacts must be clean before the update.",
+      "nonvacuity": "A fresh glove provides both clean sides for the unique handshake of the complete graph on two players.",
+      "quantifiers": "The one-side rule applies at each time that the schedule chooses a single oriented side.",
+      "scope_and_credit": "This contact rule and its simultaneous label updates are the single-glove case of Definition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the chosen sides are opposite sides of one glove, each is also an outside. The outside equations demand equal after-sets. For a clean move the inside equations give the distinct singleton after-sets of the two players, which rules out this overlap.",
+      "clause": "two-side-move-and-simultaneous-updates",
+      "conclusion": "Both inside sets gain their own player label. Both outside sets receive the same pre-move union. Every other side keeps its labels.",
+      "definitions": "The two chosen oriented sides are the direct contacts, and flip gives the two outside contacts of the paper notation.",
+      "dependencies": "Transition and touches share the same side orientation. Cleanliness is checked on the direct contacts before the updates.",
+      "hypotheses": "Distinctness is imposed on the oriented sides. All assignments use pre-move labels from the same state.",
+      "nonvacuity": "Two distinct fresh physical gloves have four distinct empty sides, so the rules permit two-glove contacts.",
+      "quantifiers": "At every two-side move both inside choices and all outside and untouched-side equations are checked in a single transition.",
+      "scope_and_credit": "Definition 1 distinguishes oriented sides in its choices and specifies the joint outside update and its two direct inside contacts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first move all labels are empty, and the last move still uses the preceding state. An empty schedule has no contact tests.",
+      "clause": "clean-trace",
+      "conclusion": "The clean cost set admits a schedule when a trace meets the initial condition, transitions, and all its direct-contact tests.",
+      "definitions": "Cleanliness is containment in the touching player singleton. Empty labels also satisfy that condition.",
+      "dependencies": "The first and second time states of each transition are indexed by castSucc and succ, and the clean condition uses castSucc.",
+      "hypotheses": "The state trace begins empty and relates consecutive states by the move transition for the scheduled handshake.",
+      "nonvacuity": "Choosing one fresh glove per edge gives a finite clean schedule because both sides are empty on that glove at first use.",
+      "quantifiers": "For every time, side and contacting player, every pre-existing label on a directly contacted side must be that player.",
+      "scope_and_credit": "Definition 1 requires each handshake to be clean and compares the pre-move labels of the sides directly touched.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused stock contributes nothing. At order one the empty schedule uses zero physical gloves.",
+      "clause": "distinct-glove-cost",
+      "conclusion": "The minimum ranges over clean schedules. Repeated uses and both orientations of a glove contribute a single physical identifier.",
+      "definitions": "Schedule.used unions the sets of physical identifiers of all moves, and Schedule.cost is the cardinality of that union.",
+      "dependencies": "The possible cost set depends on edge coverage, a clean trace, and the first coordinate used to identify each physical glove.",
+      "hypotheses": "The stock type may vary. The schedule is finite and the set of physical identifiers occurring in it is finite.",
+      "nonvacuity": "A schedule with one fresh glove per edge realizes a cost, and the source construction in §3.3.2 attains the stated n minus one cost.",
+      "quantifiers": "A natural number is a possible cost when some stock and some clean schedule realize it.",
+      "scope_and_credit": "Definition 1 counts the physical gloves used and minimizes over clean schedules. Conjecture 2 asks for the value of that minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-player case has no handshakes and cost zero. The paper writes the equation for the positive-order complete graph.",
+      "clause": "exact-minimum-for-positive-order",
+      "conclusion": "Some clean schedule has cost n minus one and every clean schedule has cost at least n minus one.",
+      "definitions": "IsLeast asserts that n minus one lies in the clean cost set and bounds every member of that set from below.",
+      "dependencies": "The frozen proposition uses its own cost set and the order on natural numbers provided by Mathlib.",
+      "hypotheses": "Positivity is the order condition. The graph, prescribed moves, label updates and initial state are supplied by the preceding cost definition.",
+      "nonvacuity": "The source construction uses n minus one gloves, including the empty sequence at order one.",
+      "quantifiers": "The target quantifies universally over natural orders n with zero strictly less than n.",
+      "scope_and_credit": "Byrne, Sherwood and Wilmarth pose the equality in Conjecture 2. Theorem 3 gives the asymptotic lower bound and §3.3.2 supplies the upper construction. The fixed TrureTuring theorem gives the exact least cost.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31f34cd66b7fc2a3bc52be2cadac617191a54176f4dfcdeff252e899715be39a",
+  "repository": "lean4human/L4H-20261210-061828-82E6-CompleteGraphGloveNumber",
+  "reviewer_operation": "site-review-830j1px6ax3VuOE47xxwAQyj8gi-n2i2hS9uWWUdxZQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and each audited substring of Target.lean cover all of Definition 1 used by Conjecture 2, including the finite complete graph, exact unordered edge coverage, the two move rules, the empty initial state, label updates and the direct-contact tests, the used-glove count, and the least attainable cost. The positive-order quantifier includes the empty one-player schedule. The exact lower bound has the same direction as the equality on p. 14, and the already established construction is credited to the paper authors.",
+  "source_digest": "d6d4542ac021964c5948952a0b5ad8f77fd0c71192acd343ba0b399e6395c342",
+  "target_id": "proposition"
+}
