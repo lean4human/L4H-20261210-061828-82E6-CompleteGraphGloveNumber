@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061828-82E6-CompleteGraphGloveNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K_n$ be the complete graph on $n$ players. A handshake sequence executes each unordered pair of distinct players exactly once. A physical glove has two opposite sides. Each side starts with an empty set of contamination labels, and a label identifies a player.\n\nIn a move with one oriented glove side chosen, one player touches that side and the other touches its opposite side. In a move with two distinct oriented sides chosen, each player touches their chosen inside side, and the two opposite sides each acquire the union of their pre-move label sets. Every side directly touched by a player gains that player's label. All updates use the pre-move labels, and every other side retains its labels. A move is clean if, before the move, every side a player directly touches carries only labels belonging to that player. A sequence is clean if every move is clean.\n\nLet $\\mathrm{gl}(K_n)$ be the minimum number of distinct physical gloves used in a clean sequence. Prove that for every positive integer $n$,\n$$\n\\mathrm{gl}(K_n)=n-1.\n$$",
+          "title": "The complete-graph glove number (Byrne, Sherwood and Wilmarth, Conjecture 2)",
+          "value": "The equality determines the exact glove cost of an all-pairs handshake schedule. Its lower bound applies to every ordering and permitted choice of glove sides."
+        },
+        "zh": {
+          "statement": "设 $K_n$ 为 $n$ 名参与者构成的完全图。每一对不同参与者在握手序列中恰好握手一次。每只实体手套有两个相对的面。各面的初始污染标签集合均为空，每个标签对应一名参与者。\n\n若一次握手选用一个有朝向的手套面，则一人直接接触该面，另一人直接接触其相对面。若选用两个不同的有朝向的手套面，则两人分别直接接触各自选定的内侧，两个相对的外侧都更新为握手前这两个外侧标签集合的并集。每个被参与者直接接触的面都加入该参与者的标签。所有更新均以握手前的标签为依据，其余各面保留原标签。如果握手前每人直接接触的面上只可能有自己的标签，则这次握手是清洁的。如果每次握手都是清洁的，则整个序列是清洁的。\n\n设 $\\mathrm{gl}(K_n)$ 为清洁握手序列所用的不同实体手套数的最小值。证明对每个正整数 $n$，\n$$\n\\mathrm{gl}(K_n)=n-1.\n$$",
+          "title": "完全图的手套数（Byrne、Sherwood 与 Wilmarth，猜想 2）",
+          "value": "该等式给出所有参与者两两握手时所需手套数的精确值。下界适用于任意握手顺序及符合规则的手套面选择。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John Byrne",
+          "Colby Sherwood",
+          "Brian Wilmarth"
+        ],
+        "locator": "§4, Concluding remarks, Conjecture 2, p. 14. The glove number is defined in Definition 1, pp. 2–3.",
+        "path": "README.md",
+        "prior_credit": "Byrne, Sherwood and Wilmarth prove the construction with n − 1 gloves in §3.3.2 of arXiv:2610.17602v2. The fixed TrureTuring declaration complete_glove_number proves the matching lower bound and attainability for every positive n.",
+        "revision": "63f4a6908766b4697c7c323be7031039fea45ca4",
+        "sha256": "d6d4542ac021964c5948952a0b5ad8f77fd0c71192acd343ba0b399e6395c342"
+      },
+      "state": "preparing",
+      "target_digest": "53feb594b64f91d120b21368b2ec8ad18a8e3aa0de3935ce2c19f987ff125e0a"
+    }
+  }
 }
